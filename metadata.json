@@ -1,0 +1,8 @@
+{
+  "name": "HOOK FYP",
+  "description": "Aplikasi form hook viral FYP untuk kreator TikTok, Reels, dan Shorts dengan generator AI, template tren, dan koleksi hook tersimpan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

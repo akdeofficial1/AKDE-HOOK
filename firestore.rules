@@ -1,0 +1,420 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCategory(category) {
+      return category in [
+        'Curiosity',
+        'Controversial',
+        'Educational',
+        'Storytelling',
+        'Problem-Solution',
+        'Soft-Selling'
+      ];
+    }
+
+    function isValidPlatform(platform) {
+      return platform in [
+        'TikTok',
+        'Instagram Reels',
+        'YouTube Shorts'
+      ];
+    }
+
+    function isValidStatus(status) {
+      return status in ['DRAFT', 'READY', 'POSTED'];
+    }
+
+    function isValidSourceType(sourceType) {
+      return sourceType in ['VIDEO_DRAFT', 'SCREENSHOT_STATS', 'SCRIPT_CAPTION'];
+    }
+
+    function isValidAspectRatio(ratio) {
+      return ratio in ['PORTRAIT_9_16', 'SQUARE_1_1', 'LANDSCAPE_16_9'];
+    }
+
+    function isValidThemeStyle(style) {
+      return style in ['NEON_PROMO', 'LUXURY_GOLD', 'CLEAN_MINIMAL', 'FLASH_SALE'];
+    }
+
+    function isValidHook(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.topic is string &&
+             data.topic.size() >= 1 &&
+             data.topic.size() <= 200 &&
+             data.targetAudience is string &&
+             data.targetAudience.size() >= 1 &&
+             data.targetAudience.size() <= 120 &&
+             data.category is string &&
+             isValidCategory(data.category) &&
+             data.platform is string &&
+             isValidPlatform(data.platform) &&
+             data.tone is string &&
+             data.tone.size() >= 1 &&
+             data.tone.size() <= 60 &&
+             data.durationSeconds is int &&
+             data.durationSeconds >= 5 &&
+             data.durationSeconds <= 180 &&
+             data.hookLine is string &&
+             data.hookLine.size() >= 1 &&
+             data.hookLine.size() <= 400 &&
+             data.visualCue is string &&
+             data.visualCue.size() >= 1 &&
+             data.visualCue.size() <= 400 &&
+             data.textOverlay is string &&
+             data.textOverlay.size() >= 1 &&
+             data.textOverlay.size() <= 250 &&
+             data.bodyAndCta is string &&
+             data.bodyAndCta.size() >= 1 &&
+             data.bodyAndCta.size() <= 1200 &&
+             data.viralReason is string &&
+             data.viralReason.size() >= 1 &&
+             data.viralReason.size() <= 500 &&
+             data.viralScore is int &&
+             data.viralScore >= 1 &&
+             data.viralScore <= 100 &&
+             data.status is string &&
+             isValidStatus(data.status) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 600)) &&
+             (!('hashtags' in data) || (data.hashtags is list && data.hashtags.size() <= 10 && (data.hashtags.size() == 0 || data.hashtags[0] is string))) &&
+             (!('videoBrief' in data) || (data.videoBrief is string && data.videoBrief.size() <= 800));
+    }
+
+    function isValidCustomTemplate(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.category is string &&
+             isValidCategory(data.category) &&
+             data.formulaPattern is string &&
+             data.formulaPattern.size() >= 1 &&
+             data.formulaPattern.size() <= 400 &&
+             data.exampleLine is string &&
+             data.exampleLine.size() >= 1 &&
+             data.exampleLine.size() <= 400 &&
+             data.visualTip is string &&
+             data.visualTip.size() >= 1 &&
+             data.visualTip.size() <= 300;
+    }
+
+    function isValidProductAnalysis(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.productName is string &&
+             data.productName.size() >= 1 &&
+             data.productName.size() <= 160 &&
+             data.category is string &&
+             data.category.size() >= 1 &&
+             data.category.size() <= 80 &&
+             data.priceInfo is string &&
+             data.priceInfo.size() <= 80 &&
+             data.fypScore is int &&
+             data.fypScore >= 1 &&
+             data.fypScore <= 100 &&
+             data.verdictLabel is string &&
+             data.verdictLabel.size() >= 1 &&
+             data.verdictLabel.size() <= 80 &&
+             data.whyFyp is string &&
+             data.whyFyp.size() >= 1 &&
+             data.whyFyp.size() <= 1200 &&
+             data.targetAudience is string &&
+             data.targetAudience.size() >= 1 &&
+             data.targetAudience.size() <= 200 &&
+             data.contentAngle is string &&
+             data.contentAngle.size() >= 1 &&
+             data.contentAngle.size() <= 600 &&
+             data.hookIdeas is list &&
+             data.hookIdeas.size() <= 5 &&
+             (data.hookIdeas.size() == 0 || data.hookIdeas[0] is string) &&
+             data.promoScript is string &&
+             data.promoScript.size() >= 1 &&
+             data.promoScript.size() <= 1600 &&
+             data.hashtags is list &&
+             data.hashtags.size() <= 10 &&
+             (data.hashtags.size() == 0 || data.hashtags[0] is string) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 600));
+    }
+
+    function isValidTikTokAnalysis(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 160 &&
+             data.sourceType is string &&
+             isValidSourceType(data.sourceType) &&
+             data.hookScore is int &&
+             data.hookScore >= 1 &&
+             data.hookScore <= 100 &&
+             data.retentionScore is int &&
+             data.retentionScore >= 1 &&
+             data.retentionScore <= 100 &&
+             data.summary is string &&
+             data.summary.size() >= 1 &&
+             data.summary.size() <= 1200 &&
+             data.strengths is list &&
+             data.strengths.size() <= 8 &&
+             (data.strengths.size() == 0 || data.strengths[0] is string) &&
+             data.improvements is list &&
+             data.improvements.size() <= 8 &&
+             (data.improvements.size() == 0 || data.improvements[0] is string) &&
+             data.rewrittenHook is string &&
+             data.rewrittenHook.size() >= 1 &&
+             data.rewrittenHook.size() <= 400 &&
+             data.recommendedCta is string &&
+             data.recommendedCta.size() >= 1 &&
+             data.recommendedCta.size() <= 300;
+    }
+
+    function isValidVideoProject(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 160 &&
+             data.aspectRatio is string &&
+             isValidAspectRatio(data.aspectRatio) &&
+             data.themeStyle is string &&
+             isValidThemeStyle(data.themeStyle) &&
+             data.badgeText is string &&
+             data.badgeText.size() <= 40 &&
+             data.ctaText is string &&
+             data.ctaText.size() <= 80 &&
+             data.slideCount is int &&
+             data.slideCount >= 1 &&
+             data.slideCount <= 8 &&
+             data.totalDurationSeconds is int &&
+             data.totalDurationSeconds >= 2 &&
+             data.totalDurationSeconds <= 60 &&
+             data.slidesPreview is list &&
+             data.slidesPreview.size() <= 8 &&
+             (data.slidesPreview.size() == 0 || data.slidesPreview[0] is string) &&
+             (!('lastExportName' in data) || (data.lastExportName is string && data.lastExportName.size() <= 160));
+    }
+
+    match /users/{userId}/hooks/{hookId} {
+      allow get: if isOwner(userId) && isValidId(hookId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(hookId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'topic', 'targetAudience', 'category',
+                         'platform', 'tone', 'durationSeconds', 'hookLine',
+                         'visualCue', 'textOverlay', 'bodyAndCta',
+                         'viralReason', 'viralScore', 'status',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'topic', 'targetAudience', 'category',
+                         'platform', 'tone', 'durationSeconds', 'hookLine',
+                         'visualCue', 'textOverlay', 'bodyAndCta',
+                         'viralReason', 'viralScore', 'status', 'notes',
+                         'hashtags', 'videoBrief',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidHook(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(hookId) &&
+                       isValidHook(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'hookLine', 'visualCue', 'textOverlay', 'bodyAndCta', 'notes', 'status', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(hookId);
+    }
+
+    match /users/{userId}/custom_templates/{templateId} {
+      allow get: if isOwner(userId) && isValidId(templateId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(templateId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'category', 'formulaPattern',
+                         'exampleLine', 'visualTip', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'category', 'formulaPattern',
+                         'exampleLine', 'visualTip', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidCustomTemplate(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(templateId) &&
+                       isValidCustomTemplate(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'category', 'formulaPattern', 'exampleLine', 'visualTip', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(templateId);
+    }
+
+    match /users/{userId}/product_analyses/{analysisId} {
+      allow get: if isOwner(userId) && isValidId(analysisId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(analysisId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'productName', 'category', 'priceInfo',
+                         'fypScore', 'verdictLabel', 'whyFyp', 'targetAudience',
+                         'contentAngle', 'hookIdeas', 'promoScript', 'hashtags',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'productName', 'category', 'priceInfo',
+                         'fypScore', 'verdictLabel', 'whyFyp', 'targetAudience',
+                         'contentAngle', 'hookIdeas', 'promoScript', 'hashtags',
+                         'notes', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidProductAnalysis(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(analysisId) &&
+                       isValidProductAnalysis(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(analysisId);
+    }
+
+    match /users/{userId}/tiktok_analyses/{auditId} {
+      allow get: if isOwner(userId) && isValidId(auditId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(auditId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'sourceType', 'hookScore',
+                         'retentionScore', 'summary', 'strengths', 'improvements',
+                         'rewrittenHook', 'recommendedCta', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'sourceType', 'hookScore',
+                         'retentionScore', 'summary', 'strengths', 'improvements',
+                         'rewrittenHook', 'recommendedCta', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidTikTokAnalysis(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(auditId) &&
+                       isValidTikTokAnalysis(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(auditId);
+    }
+
+    match /users/{userId}/video_projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'aspectRatio', 'themeStyle',
+                         'badgeText', 'ctaText', 'slideCount', 'totalDurationSeconds',
+                         'slidesPreview', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'aspectRatio', 'themeStyle',
+                         'badgeText', 'ctaText', 'slideCount', 'totalDurationSeconds',
+                         'slidesPreview', 'lastExportName', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidVideoProject(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(projectId) &&
+                       isValidVideoProject(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'aspectRatio', 'themeStyle', 'badgeText',
+                         'ctaText', 'slideCount', 'totalDurationSeconds',
+                         'slidesPreview', 'lastExportName', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(projectId);
+    }
+  }
+}

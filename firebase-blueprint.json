@@ -1,0 +1,458 @@
+{
+  "entities": {
+    "SavedHook": {
+      "title": "SavedHook",
+      "description": "A generated or custom short-form FYP video hook script saved by a creator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the hook owner."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Video topic, product, or content idea."
+        },
+        "targetAudience": {
+          "type": "string",
+          "description": "Target viewer demographic or persona."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Curiosity",
+            "Controversial",
+            "Educational",
+            "Storytelling",
+            "Problem-Solution",
+            "Soft-Selling"
+          ],
+          "description": "Viral FYP hook category."
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "TikTok",
+            "Instagram Reels",
+            "YouTube Shorts"
+          ],
+          "description": "Target short-form video platform."
+        },
+        "tone": {
+          "type": "string",
+          "description": "Delivery tone and language style."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Target video length in seconds."
+        },
+        "hookLine": {
+          "type": "string",
+          "description": "Spoken opening hook line for the first 3 seconds."
+        },
+        "visualCue": {
+          "type": "string",
+          "description": "Camera action or visual direction for the first 3 seconds."
+        },
+        "textOverlay": {
+          "type": "string",
+          "description": "On-screen text overlay to stop scrolling."
+        },
+        "bodyAndCta": {
+          "type": "string",
+          "description": "Follow-up content flow and call to action."
+        },
+        "viralReason": {
+          "type": "string",
+          "description": "Psychological reason why this hook drives FYP retention."
+        },
+        "viralScore": {
+          "type": "integer",
+          "description": "Estimated FYP retention potential score from 1 to 100."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "READY",
+            "POSTED"
+          ],
+          "description": "Production workflow status."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional creator production notes."
+        },
+        "hashtags": {
+          "type": "array",
+          "description": "Up to 5 recommended TikTok/Reels hashtags for the product."
+        },
+        "videoBrief": {
+          "type": "string",
+          "description": "Optional video production brief and visual constraints."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "topic",
+        "targetAudience",
+        "category",
+        "platform",
+        "tone",
+        "durationSeconds",
+        "hookLine",
+        "visualCue",
+        "textOverlay",
+        "bodyAndCta",
+        "viralReason",
+        "viralScore",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomTemplate": {
+      "title": "CustomTemplate",
+      "description": "A reusable custom viral hook formula template created by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the template owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short template title."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Curiosity",
+            "Controversial",
+            "Educational",
+            "Storytelling",
+            "Problem-Solution",
+            "Soft-Selling"
+          ],
+          "description": "Viral FYP hook category."
+        },
+        "formulaPattern": {
+          "type": "string",
+          "description": "Fill-in-the-blank viral hook formula."
+        },
+        "exampleLine": {
+          "type": "string",
+          "description": "Concrete example of the hook in action."
+        },
+        "visualTip": {
+          "type": "string",
+          "description": "Recommended 3-second visual direction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "formulaPattern",
+        "exampleLine",
+        "visualTip",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductFypAnalysis": {
+      "title": "ProductFypAnalysis",
+      "description": "AI evaluation of a product's FYP viral potential, target audience, hooks, and promo script.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product name or title."
+        },
+        "category": {
+          "type": "string",
+          "description": "Product niche or category."
+        },
+        "priceInfo": {
+          "type": "string",
+          "description": "Price or promo note (optional text, empty string if omitted)."
+        },
+        "fypScore": {
+          "type": "integer",
+          "description": "Estimated FYP potential score from 1 to 100."
+        },
+        "verdictLabel": {
+          "type": "string",
+          "description": "Short verdict label such as Sangat Mudah FYP."
+        },
+        "whyFyp": {
+          "type": "string",
+          "description": "Detailed reasoning for why the product fits FYP."
+        },
+        "targetAudience": {
+          "type": "string",
+          "description": "Recommended primary buyer persona."
+        },
+        "contentAngle": {
+          "type": "string",
+          "description": "Best short-form video content angle."
+        },
+        "hookIdeas": {
+          "type": "array",
+          "description": "Up to 5 opening 3-second hook ideas."
+        },
+        "promoScript": {
+          "type": "string",
+          "description": "Ready-to-shoot short promo script."
+        },
+        "hashtags": {
+          "type": "array",
+          "description": "Up to 10 recommended hashtags."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional creator notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "productName",
+        "category",
+        "priceInfo",
+        "fypScore",
+        "verdictLabel",
+        "whyFyp",
+        "targetAudience",
+        "contentAngle",
+        "hookIdeas",
+        "promoScript",
+        "hashtags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TikTokContentAnalysis": {
+      "title": "TikTokContentAnalysis",
+      "description": "AI audit of a TikTok video draft, TikTok Studio screenshot, or script/caption.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short title for the analyzed content."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "VIDEO_DRAFT",
+            "SCREENSHOT_STATS",
+            "SCRIPT_CAPTION"
+          ],
+          "description": "Input mode analyzed."
+        },
+        "hookScore": {
+          "type": "integer",
+          "description": "Opening 3-second hook strength score (1-100)."
+        },
+        "retentionScore": {
+          "type": "integer",
+          "description": "Estimated viewer retention score (1-100)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Diagnosis summary of the content."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 8 detected strengths."
+        },
+        "improvements": {
+          "type": "array",
+          "description": "Up to 8 actionable improvements."
+        },
+        "rewrittenHook": {
+          "type": "string",
+          "description": "Improved opening hook line."
+        },
+        "recommendedCta": {
+          "type": "string",
+          "description": "Recommended call-to-action."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sourceType",
+        "hookScore",
+        "retentionScore",
+        "summary",
+        "strengths",
+        "improvements",
+        "rewrittenHook",
+        "recommendedCta",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PromoVideoProject": {
+      "title": "PromoVideoProject",
+      "description": "A multi-slide promotional video project blueprint saved by the creator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "PORTRAIT_9_16",
+            "SQUARE_1_1",
+            "LANDSCAPE_16_9"
+          ],
+          "description": "Output video aspect ratio."
+        },
+        "themeStyle": {
+          "type": "string",
+          "enum": [
+            "NEON_PROMO",
+            "LUXURY_GOLD",
+            "CLEAN_MINIMAL",
+            "FLASH_SALE"
+          ],
+          "description": "Visual theme preset for video rendering."
+        },
+        "badgeText": {
+          "type": "string",
+          "description": "Promo badge text such as BEST SELLER or DISKON 50%."
+        },
+        "ctaText": {
+          "type": "string",
+          "description": "Call-to-action footer text."
+        },
+        "slideCount": {
+          "type": "integer",
+          "description": "Number of slides in the promo video (1-8)."
+        },
+        "totalDurationSeconds": {
+          "type": "integer",
+          "description": "Total video duration in seconds (2-60)."
+        },
+        "slidesPreview": {
+          "type": "array",
+          "description": "Text summary of each slide headline/subtitle."
+        },
+        "lastExportName": {
+          "type": "string",
+          "description": "Optional filename of the last exported MP4."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "aspectRatio",
+        "themeStyle",
+        "badgeText",
+        "ctaText",
+        "slideCount",
+        "totalDurationSeconds",
+        "slidesPreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/hooks/{hookId}": {
+      "schema": {
+        "$ref": "#/entities/SavedHook"
+      },
+      "description": "Per-user collection of saved FYP video hooks."
+    },
+    "/users/{userId}/custom_templates/{templateId}": {
+      "schema": {
+        "$ref": "#/entities/CustomTemplate"
+      },
+      "description": "Per-user collection of custom reusable hook formula templates."
+    },
+    "/users/{userId}/product_analyses/{analysisId}": {
+      "schema": {
+        "$ref": "#/entities/ProductFypAnalysis"
+      },
+      "description": "Per-user collection of saved FYP product potential analyses."
+    },
+    "/users/{userId}/tiktok_analyses/{auditId}": {
+      "schema": {
+        "$ref": "#/entities/TikTokContentAnalysis"
+      },
+      "description": "Per-user collection of saved TikTok content and stats audits."
+    },
+    "/users/{userId}/video_projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/PromoVideoProject"
+      },
+      "description": "Per-user collection of saved promotional video studio projects."
+    }
+  }
+}

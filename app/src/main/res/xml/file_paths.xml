@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="exported_videos"
+        path="videos/" />
+    <files-path
+        name="saved_videos"
+        path="videos/" />
+    <cache-path
+        name="generated_images"
+        path="images/" />
+</paths>
